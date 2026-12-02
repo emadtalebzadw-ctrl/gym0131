@@ -1,0 +1,28 @@
+name: Netlify deploy package
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Create deploy zip of the panel
+        run: |
+          cd public
+          zip -9 -r "$GITHUB_WORKSPACE/axis-panel-netlify.zip" . -x '.*'
+
+      - name: Upload deploy package
+        uses: actions/upload-artifact@v7
+        with:
+          name: axis-panel-netlify
+          path: axis-panel-netlify.zip
+          if-no-files-found: error

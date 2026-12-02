@@ -1,8 +1,8 @@
 name: Deploy panel to GitHub Pages
 
 on:
-  push:
-    branches: [master]
+  # Manual only: Pages must be enabled in repo Settings -> Pages first,
+  # otherwise the deploy step fails. We publish the panel on Netlify instead.
   workflow_dispatch:
 
 permissions:
